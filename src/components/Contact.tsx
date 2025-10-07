@@ -1,6 +1,7 @@
 import { Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { profile } from "@/data/profile";
 
 const Contact = () => {
   return (
@@ -19,36 +20,36 @@ const Contact = () => {
                   <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
                   <div className="space-y-4">
                     <a 
-                      href="mailto:muthulingakalyan@gmail.com"
+                      href={`mailto:${profile.email}`}
                       className="flex items-center gap-3 hover:translate-x-2 transition-transform"
                     >
                       <div className="p-2 bg-background/10 rounded-lg">
                         <Mail size={20} />
                       </div>
-                      <span>muthulingakalyan@gmail.com</span>
+                      <span>{profile.email}</span>
                     </a>
                     
                     <a 
-                      href="tel:+12692171916"
+                      href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`}
                       className="flex items-center gap-3 hover:translate-x-2 transition-transform"
                     >
                       <div className="p-2 bg-background/10 rounded-lg">
                         <Phone size={20} />
                       </div>
-                      <span>(269) 217-1916</span>
+                      <span>{profile.phone}</span>
                     </a>
                     
                     <div className="flex items-center gap-3">
                       <div className="p-2 bg-background/10 rounded-lg">
                         <MapPin size={20} />
                       </div>
-                      <span>Michigan, MI</span>
+                      <span>{profile.location}</span>
                     </div>
                   </div>
                   
                   <div className="flex gap-4 mt-8">
                     <a 
-                      href="https://linkedin.com/in/lingamuthu-kalyanasundaram" 
+                      href={profile.linkedin} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="p-3 bg-background/10 rounded-lg hover:bg-background/20 transition-all hover:scale-110"
@@ -56,7 +57,7 @@ const Contact = () => {
                       <Linkedin size={24} />
                     </a>
                     <a 
-                      href="https://github.com/muthulingakalyan" 
+                      href={profile.github} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="p-3 bg-background/10 rounded-lg hover:bg-background/20 transition-all hover:scale-110"
@@ -69,22 +70,12 @@ const Contact = () => {
                 <div className="flex flex-col justify-center">
                   <h3 className="text-2xl font-bold mb-4">Available For</h3>
                   <ul className="space-y-3 mb-6">
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-primary-foreground rounded-full"></span>
-                      <span>Full-time positions</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-primary-foreground rounded-full"></span>
-                      <span>Internships</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-primary-foreground rounded-full"></span>
-                      <span>Contract work</span>
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span className="w-2 h-2 bg-primary-foreground rounded-full"></span>
-                      <span>Consulting projects</span>
-                    </li>
+                    {profile.availableFor.map((item, index) => (
+                      <li key={index} className="flex items-center gap-2">
+                        <span className="w-2 h-2 bg-primary-foreground rounded-full"></span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
                   </ul>
                   
                   <Button 
@@ -92,7 +83,7 @@ const Contact = () => {
                     className="bg-background text-primary hover:bg-background/90 w-full"
                     asChild
                   >
-                    <a href="mailto:muthulingakalyan@gmail.com">
+                    <a href={`mailto:${profile.email}`}>
                       <Mail className="mr-2" size={18} />
                       Send Email
                     </a>

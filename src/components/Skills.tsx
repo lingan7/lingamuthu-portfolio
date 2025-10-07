@@ -1,32 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const skillCategories = [
-  {
-    category: "Programming Languages",
-    skills: ["Python", "Java", "C", "C++", "JavaScript", "TypeScript"]
-  },
-  {
-    category: "Web & Application",
-    skills: ["React.js", "Node.js", "Express.js", "Spring Boot", "JSP", "HTML5", "CSS3"]
-  },
-  {
-    category: "AI/ML & Data Science",
-    skills: ["PyTorch", "TensorFlow", "SciKit-learn", "Hugging Face", "LangChain", "NumPy", "Pandas", "Matplotlib", "Seaborn", "OpenCV"]
-  },
-  {
-    category: "Cloud & DevOps",
-    skills: ["AWS", "Google Cloud Platform (GCP)", "Docker", "Kubernetes", "Git", "CI/CD pipelines"]
-  },
-  {
-    category: "Databases",
-    skills: ["MySQL", "PostgreSQL", "MongoDB", "Redis"]
-  },
-  {
-    category: "APIs & Tools",
-    skills: ["RESTful APIs", "Postman", "FastAPI", "Swagger/OpenAPI", "Power BI", "Streamlit", "Gradio"]
-  }
-];
+import { skillCategories } from "@/data/skills";
 
 const Skills = () => {
   return (

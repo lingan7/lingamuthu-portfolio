@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Mail, Linkedin, Github, MapPin, Phone, Download } from "lucide-react";
+import { profile } from "@/data/profile";
 
 const Hero = () => {
   return (
@@ -10,36 +11,36 @@ const Hero = () => {
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
           <div className="mb-6">
             <span className="inline-block px-4 py-2 bg-background/10 backdrop-blur-sm text-primary-foreground rounded-full text-sm font-medium mb-4">
-              Open to Opportunities
+              {profile.status}
             </span>
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6 tracking-tight">
-            Lingamuthu Kalyanasundaram
+            {profile.name}
           </h1>
           
           <p className="text-xl md:text-2xl text-primary-foreground/90 mb-4 font-medium">
-            AI Developer & Full Stack Engineer
+            {profile.title}
           </p>
           
           <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-            MS in Computer Science @ Western Michigan University | Ex-Zoho | 4+ Years Experience
+            {profile.subtitle}
           </p>
           
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10 text-primary-foreground/90">
-            <a href="tel:+12692171916" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
+            <a href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
               <Phone size={18} />
-              <span>(269) 217-1916</span>
+              <span>{profile.phone}</span>
             </a>
             <span className="hidden md:inline">•</span>
-            <a href="mailto:muthulingakalyan@gmail.com" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
+            <a href={`mailto:${profile.email}`} className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
               <Mail size={18} />
-              <span>muthulingakalyan@gmail.com</span>
+              <span>{profile.email}</span>
             </a>
             <span className="hidden md:inline">•</span>
             <div className="flex items-center gap-2">
               <MapPin size={18} />
-              <span>Michigan, MI</span>
+              <span>{profile.location}</span>
             </div>
           </div>
           
@@ -56,7 +57,7 @@ const Hero = () => {
           
           <div className="flex justify-center gap-6 mt-10">
             <a 
-              href="https://linkedin.com/in/lingamuthu-kalyanasundaram" 
+              href={profile.linkedin} 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 bg-background/10 backdrop-blur-sm rounded-full hover:bg-background/20 transition-all hover:scale-110 text-primary-foreground"
@@ -64,7 +65,7 @@ const Hero = () => {
               <Linkedin size={24} />
             </a>
             <a 
-              href="https://github.com/muthulingakalyan" 
+              href={profile.github} 
               target="_blank" 
               rel="noopener noreferrer"
               className="p-3 bg-background/10 backdrop-blur-sm rounded-full hover:bg-background/20 transition-all hover:scale-110 text-primary-foreground"

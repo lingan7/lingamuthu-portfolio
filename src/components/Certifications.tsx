@@ -1,24 +1,7 @@
 import { Award } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-
-const certifications = [
-  {
-    title: "Applied Data Science with Python",
-    issuer: "Coursera / University of Michigan",
-    category: "Data Science"
-  },
-  {
-    title: "Natural Language Processing with Python",
-    issuer: "Coursera / DeepLearning.ai",
-    category: "AI/ML"
-  },
-  {
-    title: "Business Intelligence with Power BI",
-    issuer: "Microsoft",
-    category: "Business Intelligence"
-  }
-];
+import { certifications } from "@/data/certifications";
 
 const Certifications = () => {
   return (
