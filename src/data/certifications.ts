@@ -8,6 +8,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    title: "Certified Peer Educator (CPE)",
+    issuer: "NASPA",
+    category: "Health Promotion & Education",
+  },
+  {
     title: "Applied Data Science with Python",
     issuer: "Coursera / University of Michigan",
     category: "Data Science"

@@ -17,10 +17,11 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 215 25% 15%;
 
-    --primary: 203 89% 53%;
+    /* Navy Blue primary */
+    --primary: 220 60% 45%;
     --primary-foreground: 0 0% 100%;
     
-    --primary-glow: 193 100% 65%;
+    --primary-glow: 220 75% 60%;
 
     --secondary: 215 20% 95%;
     --secondary-foreground: 215 25% 15%;
@@ -36,14 +37,15 @@ All colors MUST be HSL.
 
     --border: 215 20% 90%;
     --input: 215 20% 90%;
-    --ring: 203 89% 53%;
+    --ring: 220 60% 45%;
 
     --radius: 0.75rem;
     
-    --gradient-hero: linear-gradient(135deg, hsl(203 89% 53%), hsl(283 65% 58%));
-    --gradient-accent: linear-gradient(180deg, hsl(193 100% 65%), hsl(203 89% 53%));
-    --shadow-soft: 0 4px 20px -2px hsl(203 89% 53% / 0.15);
-    --shadow-medium: 0 10px 40px -5px hsl(203 89% 53% / 0.25);
+    --gradient-hero: linear-gradient(135deg, hsl(222 43% 40%), hsl(207 70% 35%));
+    --gradient-accent: linear-gradient(180deg, hsl(220 75% 60%), hsl(220 60% 45%));
+    --shadow-soft: 0 4px 20px -2px hsl(220 60% 45% / 0.15);
+    --shadow-medium: 0 10px 40px -5px hsl(220 60% 45% / 0.25);
+
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
@@ -73,10 +75,10 @@ All colors MUST be HSL.
     --popover: 215 25% 12%;
     --popover-foreground: 215 20% 95%;
 
-    --primary: 203 89% 53%;
+    --primary: 220 60% 45%;
     --primary-foreground: 0 0% 100%;
     
-    --primary-glow: 193 100% 65%;
+    --primary-glow: 220 75% 60%;
 
     --secondary: 215 25% 15%;
     --secondary-foreground: 215 20% 95%;
@@ -92,12 +94,12 @@ All colors MUST be HSL.
 
     --border: 215 25% 20%;
     --input: 215 25% 20%;
-    --ring: 203 89% 53%;
+    --ring: 220 60% 45%;
     
-    --gradient-hero: linear-gradient(135deg, hsl(203 89% 45%), hsl(283 65% 50%));
-    --gradient-accent: linear-gradient(180deg, hsl(193 100% 55%), hsl(203 89% 45%));
-    --shadow-soft: 0 4px 20px -2px hsl(203 89% 53% / 0.3);
-    --shadow-medium: 0 10px 40px -5px hsl(203 89% 53% / 0.4);
+    --gradient-hero: linear-gradient(135deg, hsl(222 43% 28%), hsl(207 65% 24%));
+    --gradient-accent: linear-gradient(180deg, hsl(220 75% 55%), hsl(220 60% 40%));
+    --shadow-soft: 0 4px 20px -2px hsl(220 60% 45% / 0.3);
+    --shadow-medium: 0 10px 40px -5px hsl(220 60% 45% / 0.4);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -118,13 +120,56 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
-  
   html {
     scroll-behavior: smooth;
   }
 }
 
 @layer utilities {
+  /* Animated soft gradient blobs for hero background */
+  .hero-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(30px);
+    opacity: 0.25;
+    mix-blend-mode: screen;
+    will-change: transform;
+    animation: blob-move 16s ease-in-out infinite;
+  }
+  .hero-blob-1 {
+    width: 42vw; height: 42vw;
+    left: -10vw; top: -6vw;
+    background: radial-gradient(closest-side, hsl(220 75% 60%), transparent 65%);
+    animation-delay: 0s;
+  }
+  .hero-blob-2 {
+    width: 36vw; height: 36vw;
+    right: -8vw; top: 10vw;
+    background: radial-gradient(closest-side, hsl(207 70% 45%), transparent 65%);
+    animation-delay: 3s;
+  }
+  .hero-blob-3 {
+    width: 28vw; height: 28vw;
+    left: 25vw; bottom: -10vw;
+    background: radial-gradient(closest-side, hsl(222 43% 40%), transparent 65%);
+    animation-delay: 6s;
+  }
+
+  @keyframes blob-move {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    33% { transform: translate3d(2vw, -1vw, 0) scale(1.05); }
+    66% { transform: translate3d(-2vw, 1vw, 0) scale(0.98); }
+  }
+
+  /* Subtle glow pulse for status badge */
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 hsl(220 75% 60% / 0.6); }
+    50% { box-shadow: 0 0 24px 6px hsl(220 75% 60% / 0.35); }
+  }
+  .animate-glow-pulse {
+    animation: glow-pulse 2.2s ease-in-out infinite;
+  }
+
   @keyframes float {
     0%, 100% {
       transform: translateY(0px);

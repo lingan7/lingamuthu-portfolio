@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const navItems = [
   { label: "Experience", href: "#experience" },
+  { label: "US Experience", href: "#us-experience" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
@@ -43,7 +44,7 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           <a 
             href="#" 
-            className="font-bold text-xl text-foreground hover:text-primary transition-colors"
+            className="font-bold text-xl text-foreground hover:text-white transition-colors"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
@@ -58,7 +59,7 @@ const Navigation = () => {
               <Button
                 key={item.label}
                 variant="ghost"
-                className="text-foreground hover:text-primary hover:bg-transparent"
+                className="text-foreground hover:text-white hover:bg-transparent"
                 onClick={() => scrollToSection(item.href)}
               >
                 {item.label}
@@ -68,7 +69,7 @@ const Navigation = () => {
           
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            className="md:hidden p-2 text-foreground hover:text-white transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -83,7 +84,7 @@ const Navigation = () => {
                 <Button
                   key={item.label}
                   variant="ghost"
-                  className="text-foreground hover:text-primary hover:bg-secondary justify-start"
+                  className="text-foreground hover:text-white hover:bg-secondary justify-start"
                   onClick={() => scrollToSection(item.href)}
                 >
                   {item.label}
