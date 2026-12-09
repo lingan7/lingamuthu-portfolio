@@ -71,6 +71,26 @@ const Experience = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {exp.certificate && (
+                    <a
+                      href={exp.certificate.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-6 inline-flex items-center gap-4 rounded-xl bg-secondary/60 p-3 transition-colors hover:bg-secondary"
+                      aria-label={`View ${exp.certificate.title} certificate`}
+                    >
+                      <img
+                        src={exp.certificate.image}
+                        alt={`${exp.certificate.title} certificate`}
+                        className="h-16 w-24 rounded-md object-cover"
+                      />
+                      <span>
+                        <span className="block font-semibold text-foreground">{exp.certificate.title}</span>
+                        <span className="mt-1 block text-sm text-primary">View certificate</span>
+                      </span>
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}

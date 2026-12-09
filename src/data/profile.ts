@@ -19,9 +19,8 @@ export const profile = {
   
   // Available for section in contact
   availableFor: [
-    "Full-time positions",
-    "Internships",
-    "Contract work",
-    "Consulting projects"
+    "Full Time Role",
+    "Internship",
+    "Contract"
   ]
 };

@@ -13,7 +13,7 @@ export interface USExperienceItem {
   shiftsWorked?: string[];
 }
 
-const wmuLogo = `${import.meta.env.BASE_URL}logos/wmu-logo.svg`;
+const wmuLogo = `${import.meta.env.BASE_URL}logos/wmu-mark.png`;
 
 export const usExperiences: USExperienceItem[] = [
   {

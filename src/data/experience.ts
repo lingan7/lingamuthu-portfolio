@@ -7,6 +7,11 @@ export interface Experience {
   duration: string;
   years: string;
   highlights: string[];
+  certificate?: {
+    title: string;
+    image: string;
+    url: string;
+  };
 }
 
 export const experiences: Experience[] = [
@@ -17,6 +22,11 @@ export const experiences: Experience[] = [
     location: "Kalamazoo, Michigan, United States",
     duration: "May 2026 - Dec 2026",
     years: "8 months",
+    certificate: {
+      title: "Lean Six Sigma Yellow Belt",
+      image: `${import.meta.env.BASE_URL}certificates/lean-six-sigma-yellow-belt-preview.jpg`,
+      url: `${import.meta.env.BASE_URL}certificates/Lean%20Six%20Sigma%20-%20Yellow%20Belt.pdf`
+    },
     highlights: [
       "Built and deployed a shop floor AI agent leveraging LLMs, RAG pipelines, MCP, and Azure OpenAI to accelerate troubleshooting of Cartoner equipment and reduce downtime during critical failure events.",
       "Developed a Power BI demand and capacity planning dashboard and AI agent using 10 years of Kalamazoo manufacturing site data to analyze KPIs, long-term demand trends, production capacity, and volume growth.",
