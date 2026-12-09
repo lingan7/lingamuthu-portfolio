@@ -8,7 +8,7 @@ const Experience = () => {
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-4xl font-bold mb-4 text-center">Professional Experience</h2>
-          <p className="text-muted-foreground text-center mb-12">4+ Years in Software Development & AI</p>
+          <p className="text-muted-foreground text-center mb-12">Nearly 5 Years in Software Development, Data & AI</p>
           
           <div className="space-y-8">
             {experiences.map((exp, index) => (
@@ -16,16 +16,41 @@ const Experience = () => {
                 <CardContent className="p-8">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                     <div className="flex-1">
-                      <h3 className="text-2xl font-bold text-foreground mb-1">{exp.title}</h3>
-                      {exp.subtitle && (
-                        <p className="text-lg text-primary font-medium mb-2">{exp.subtitle}</p>
+                      {exp.logo ? (
+                        <>
+                          <img
+                            src={exp.logo}
+                            alt={exp.company}
+                            className={`mb-2 h-10 object-center ${
+                              exp.company.startsWith("Zoho")
+                                ? "w-24 object-cover"
+                                : exp.company === "Lumel"
+                                  ? "w-24 object-contain object-left"
+                                  : "w-16 object-contain object-left"
+                            }`}
+                          />
+                          <h3 className="mb-1 text-2xl font-bold text-foreground">{exp.title}</h3>
+                          {exp.subtitle && (
+                            <p className="mb-2 text-lg font-medium text-primary">{exp.subtitle}</p>
+                          )}
+                          <p className="mb-2 text-muted-foreground">{exp.location}</p>
+                        </>
+                      ) : (
+                        <>
+                          <h3 className="mb-1 text-2xl font-bold text-foreground">{exp.title}</h3>
+                          {exp.subtitle && (
+                            <p className="mb-2 text-lg font-medium text-primary">{exp.subtitle}</p>
+                          )}
+                        </>
                       )}
-                      <div className="flex items-center gap-2 text-muted-foreground mb-2">
-                        <Briefcase size={18} />
-                        <span className="font-medium">{exp.company}</span>
-                        <span>•</span>
-                        <span>{exp.location}</span>
-                      </div>
+                      {!exp.logo && (
+                        <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                          <Briefcase size={18} />
+                          <span className="font-medium">{exp.company}</span>
+                          <span>•</span>
+                          <span>{exp.location}</span>
+                        </div>
+                      )}
                     </div>
                     <div className="flex flex-col items-start md:items-end gap-1 mt-2 md:mt-0">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">

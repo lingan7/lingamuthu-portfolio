@@ -7,7 +7,7 @@ const USExperience = () => {
     <section id="us-experience" className="py-20 bg-secondary/20">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold mb-4 text-center">Campus & US Experience</h2>
+          <h2 className="text-4xl font-bold mb-4 text-center">On-Campus Experience</h2>
           <p className="text-muted-foreground text-center mb-12">
             Roles and contributions in the United States during my master's
           </p>
@@ -22,6 +22,13 @@ const USExperience = () => {
                 <CardContent className="p-8">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                     <div className="flex-1">
+                      {exp.logo && (
+                        <img
+                          src={exp.logo}
+                          alt="Western Michigan University"
+                          className="mb-2 h-10 w-24 object-contain object-left"
+                        />
+                      )}
                       <h3 className="text-2xl font-bold text-foreground mb-1">{exp.title}</h3>
                       {exp.subtitle && (
                         <p className="text-lg text-primary font-medium mb-2">{exp.subtitle}</p>

@@ -1,5 +1,4 @@
-import { Award, Trophy, Users } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Trophy, Users } from "lucide-react";
 import { awards, leadership } from "@/data/awards";
 
 const Awards = () => {
@@ -10,34 +9,52 @@ const Awards = () => {
           <h2 className="text-4xl font-bold mb-4 text-center">Awards & Leadership</h2>
           <p className="text-muted-foreground text-center mb-12">Recognition & Community Involvement</p>
           
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="mx-auto max-w-5xl space-y-12">
             <div>
               <h3 className="text-2xl font-semibold mb-6 flex items-center gap-2">
                 <Trophy className="text-primary" size={28} />
                 Awards & Honors
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-7">
                 {awards.map((award, index) => (
-                  <Card 
-                    key={index} 
-                    className="border-none shadow-soft hover:shadow-medium transition-all duration-300 animate-slide-up"
-                    style={{ animationDelay: `${index * 0.1}s` }}
-                  >
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className={`p-3 bg-secondary rounded-lg ${award.color}`}>
-                          <award.icon size={24} />
-                        </div>
-                        <div className="flex-1">
-                          <h4 className="font-bold text-lg text-foreground mb-1">{award.title}</h4>
-                          <p className="text-sm text-muted-foreground mb-1">{award.organization}</p>
-                          <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-full font-medium">
-                            {award.year}
-                          </span>
-                        </div>
+                  <article key={index} className="flex items-start gap-5">
+                    {award.certificateImage && award.certificateUrl ? (
+                      <a
+                        href={award.certificateUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group shrink-0"
+                        aria-label={`View ${award.title} certificate`}
+                      >
+                        <img
+                          src={award.certificateImage}
+                          alt={`${award.title} certificate preview`}
+                          className="h-16 w-20 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
+                        />
+                      </a>
+                    ) : (
+                      <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary ${award.color}`}>
+                        <award.icon size={30} />
                       </div>
-                    </CardContent>
-                  </Card>
+                    )}
+                    <div className="min-w-0">
+                      <h4 className="text-lg font-semibold text-foreground md:text-xl">{award.title}</h4>
+                      <p className="mt-1 text-foreground/80 md:text-lg">{award.organization}</p>
+                      {award.year && (
+                        <p className="mt-1 text-muted-foreground md:text-lg">{award.year}</p>
+                      )}
+                      {award.certificateUrl && (
+                        <a
+                          href={award.certificateUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 inline-block text-sm font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          View certificate
+                        </a>
+                      )}
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
@@ -47,26 +64,18 @@ const Awards = () => {
                 <Users className="text-primary" size={28} />
                 Leadership
               </h3>
-              <div className="space-y-4">
+              <div className="space-y-7">
                 {leadership.map((role, index) => (
-                  <Card 
-                    key={index} 
-                    className="border-none shadow-soft hover:shadow-medium transition-all duration-300 animate-slide-up"
-                    style={{ animationDelay: `${(index + awards.length) * 0.1}s` }}
-                  >
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className="p-3 bg-secondary rounded-lg text-primary">
-                          <role.icon size={24} />
-                        </div>
-                        <div className="flex-1">
-                          <h4 className="font-bold text-lg text-foreground mb-1">{role.title}</h4>
-                          <p className="text-sm text-muted-foreground mb-2">{role.organization}</p>
-                          <p className="text-sm text-foreground/80">{role.description}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <article key={index} className="flex items-start gap-5">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
+                      <role.icon size={30} />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="text-lg font-semibold text-foreground md:text-xl">{role.title}</h4>
+                      <p className="mt-1 text-foreground/80 md:text-lg">{role.organization}</p>
+                      <p className="mt-1 text-muted-foreground md:text-lg">{role.description}</p>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>

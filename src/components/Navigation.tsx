@@ -3,12 +3,13 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { label: "Experience", href: "#experience" },
-  { label: "US Experience", href: "#us-experience" },
-  { label: "Skills", href: "#skills" },
+  { label: "Professional Experience", href: "#experience" },
+  { label: "On-Campus Experience", href: "#us-experience" },
+  { label: "Core Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
-  { label: "Awards", href: "#awards" },
+  { label: "Awards & Leadership", href: "#awards" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,20 +38,22 @@ const Navigation = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
           ? "bg-background/80 backdrop-blur-lg shadow-soft" 
-          : "bg-transparent"
+          : "bg-transparent text-white"
       }`}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <a 
             href="#" 
-            className="font-bold text-xl text-foreground hover:text-white transition-colors"
+            className={`font-bold text-xl transition-colors ${
+              isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-orange-300"
+            }`}
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            LK
+            LK<span className={isScrolled ? "text-primary" : "text-orange-300"}>.dev</span>
           </a>
           
           {/* Desktop Navigation */}
@@ -59,7 +62,11 @@ const Navigation = () => {
               <Button
                 key={item.label}
                 variant="ghost"
-                className="text-foreground hover:text-white hover:bg-transparent"
+                className={`${
+                  isScrolled
+                    ? "text-foreground hover:text-primary"
+                    : "text-white hover:text-orange-300"
+                } hover:bg-transparent`}
                 onClick={() => scrollToSection(item.href)}
               >
                 {item.label}
@@ -69,7 +76,9 @@ const Navigation = () => {
           
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-foreground hover:text-white transition-colors"
+            className={`md:hidden p-2 transition-colors ${
+              isScrolled ? "text-foreground hover:text-primary" : "text-white hover:text-orange-300"
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

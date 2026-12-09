@@ -1,39 +1,48 @@
 export interface Education {
-  degree: string;
   institution: string;
-  location: string;
+  degree: string;
   duration: string;
-  status?: string;
-  gpa?: string;
-  coursework: string[];
+  gpa: string;
+  logo: string;
+  coursework?: string[];
 }
 
 export const education: Education[] = [
   {
-    degree: "Master of Science in Computer Science",
     institution: "Western Michigan University",
-    location: "Kalamazoo, MI",
-    duration: "Aug 2025 - May 2027",
-    status: "In Progress",
-    coursework: ["Generative AI", "Advanced Big Data", "Algorithms & Data Structures"]
+    degree: "Master of Science · Computer Science",
+    duration: "Aug 2025 - Apr 2027",
+    gpa: "3.92/4.0",
+    logo: `${import.meta.env.BASE_URL}logos/wmu-mark.png`,
+    coursework: [
+      "Generative AI",
+      "Big Data",
+      "Natural Language Processing",
+      "Parallel Computing",
+      "Image Processing",
+      "Computer Vision"
+    ]
   },
   {
-    degree: "Bachelor of Engineering in Computer Science",
-    institution: "Anna University",
-    location: "Chennai, India",
+    institution: "Centre for Distance Education, Anna University",
+    degree: "Master of Business Administration · Technology Management",
+    duration: "Aug 2023 - Apr 2025",
+    gpa: "3.88/4.0",
+    logo: `${import.meta.env.BASE_URL}logos/anna-university-logo.png`
+  },
+  {
+    institution: "Sri Sairam Engineering College, Anna University",
+    degree: "Bachelor of Engineering · Computer Science",
     duration: "Aug 2017 - Apr 2021",
-    gpa: "3.8 / 4.0 GPA",
+    gpa: "3.84/4.0",
+    logo: `${import.meta.env.BASE_URL}logos/sairam-mark.png`,
     coursework: [
-      "System Designs and Integration",
-      "Object-Oriented Programming",
-      "Operating Systems",
-      "Machine Learning",
-      "Artificial Intelligence",
-      "Data Mining and Data Pipelines",
-      "Software Engineering Testing",
+      "System Designs",
+      "Software Engineering",
       "RDBMS",
+      "Compilers",
       "Distributed Systems",
-      "Computer Networks"
+      "Networks"
     ]
   }
 ];

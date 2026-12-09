@@ -8,6 +8,11 @@ export interface Certification {
 
 export const certifications: Certification[] = [
   {
+    title: "IT Service Management (ITSM) Professional Certificate",
+    issuer: "Atlassian",
+    category: "IT Service Management",
+  },
+  {
     title: "Certified Peer Educator (CPE)",
     issuer: "NASPA",
     category: "Health Promotion & Education",

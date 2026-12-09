@@ -1,15 +1,38 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Mail, Linkedin, Github, MapPin, Phone, Download } from "lucide-react";
+import {
+  Mail,
+  Linkedin,
+  Github,
+  MapPin,
+  Phone,
+  BrainCircuit,
+  Laptop,
+  Package,
+  Sparkles,
+  ChevronDown,
+} from "lucide-react";
 import { profile } from "@/data/profile";
 
 const Hero = () => {
+  const [showSnapshot, setShowSnapshot] = useState(false);
+
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-hero">
-      <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
-      {/* Animated background blobs */}
-      <div className="hero-blob hero-blob-1" />
-      <div className="hero-blob hero-blob-2" />
-      <div className="hero-blob hero-blob-3" />
+    <section className="hero-tech-background relative flex min-h-screen items-center justify-center overflow-hidden">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-scene" aria-hidden="true">
+        <div className="scene-orbit scene-orbit-one" />
+        <div className="scene-orbit scene-orbit-two" />
+        <div className="scene-connector connector-one" />
+        <div className="scene-connector connector-two" />
+        <div className="scene-card scene-ai"><BrainCircuit /></div>
+        <div className="scene-card scene-computer"><Laptop /></div>
+        <div className="scene-card scene-package"><Package /></div>
+        <div className="scene-spark scene-spark-one"><Sparkles /></div>
+        <div className="scene-spark scene-spark-two"><Sparkles /></div>
+        <div className="scene-pulse pulse-one" />
+        <div className="scene-pulse pulse-two" />
+      </div>
       
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="max-w-4xl mx-auto text-center animate-fade-in">
@@ -19,15 +42,15 @@ const Hero = () => {
               <img
                 src={profile.photo}
                 alt={`${profile.name} profile photo`}
-                className="h-32 w-32 md:h-40 md:w-40 rounded-full object-cover ring-2 ring-primary/40 shadow-medium animate-float"
+                className="h-32 w-32 md:h-40 md:w-40 rounded-full object-cover ring-2 ring-amber-300/40 shadow-[0_0_36px_6px_rgba(251,146,60,0.14)] animate-float"
                 loading="eager"
               />
-              <span className="pointer-events-none absolute inset-0 rounded-full shadow-[0_0_40px_8px_var(--primary-glow)] opacity-20"></span>
+              <span className="pointer-events-none absolute inset-0 rounded-full shadow-[0_0_40px_8px_rgba(251,146,60,0.14)] opacity-30"></span>
             </div>
           </div>
 
           <div className="mb-4">
-            <span className="inline-block px-4 py-2 bg-background/20 backdrop-blur-md text-primary-foreground rounded-full text-sm font-semibold tracking-wide ring-1 ring-primary/40 shadow-soft animate-glow-pulse">
+            <span className="hero-status inline-block px-4 py-2 backdrop-blur-md text-primary-foreground rounded-full text-sm font-semibold tracking-wide shadow-soft">
               {profile.status}
             </span>
           </div>
@@ -43,9 +66,30 @@ const Hero = () => {
             {profile.title}
           </p>
           
-          <p className="text-lg text-primary-foreground/80 mb-8 max-w-2xl mx-auto animate-slide-up" style={{animationDelay: '140ms'}}>
-            {profile.subtitle}
-          </p>
+          <div className="mb-8 min-h-12 animate-slide-up" style={{animationDelay: '140ms'}}>
+            <Button
+              type="button"
+              variant="outline"
+              aria-expanded={showSnapshot}
+              aria-controls="profile-snapshot"
+              onClick={() => setShowSnapshot((shown) => !shown)}
+              className="snapshot-button border-amber-200/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+            >
+              {showSnapshot ? "Hide my quick intro" : "Get my quick intro"}
+              <ChevronDown
+                size={17}
+                className={`ml-2 transition-transform duration-300 ${showSnapshot ? "rotate-180" : ""}`}
+              />
+            </Button>
+            {showSnapshot && (
+              <p
+                id="profile-snapshot"
+                className="snapshot-content mx-auto mt-5 max-w-2xl text-lg text-primary-foreground/85"
+              >
+                {profile.subtitle}
+              </p>
+            )}
+          </div>
           
           <div className="flex flex-wrap items-center justify-center gap-4 mb-10 text-primary-foreground/90 animate-slide-up" style={{animationDelay: '200ms'}}>
             <a href={`tel:${profile.phone.replace(/[^0-9+]/g, '')}`} className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
@@ -65,14 +109,14 @@ const Hero = () => {
           </div>
           
           <div className="flex flex-wrap justify-center gap-4 animate-slide-up" style={{animationDelay: '260ms'}}>
-            <Button size="lg" className="bg-background text-primary hover:bg-background/90 shadow-lg">
-              <Mail className="mr-2" size={18} />
-              Contact Me
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-background/10 text-primary-foreground border-primary-foreground/30 hover:bg-background/20 backdrop-blur-sm">
-              <a href={profile.resume} target="_blank" rel="noopener noreferrer">
-                <Download className="mr-2" size={18} />
-                View Resume
+            <Button
+              asChild
+              size="lg"
+              className="bg-background text-primary hover:bg-background/90 shadow-lg"
+            >
+              <a href={`mailto:${profile.email}`}>
+                <Mail className="mr-2" size={18} />
+                Contact Me
               </a>
             </Button>
           </div>
